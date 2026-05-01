@@ -20,5 +20,4 @@ uv.lock
 .DS_Store
 
 # App data files (generated at runtime)
-*.db
 *.db.backup
