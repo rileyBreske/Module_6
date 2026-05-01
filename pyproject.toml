@@ -1,0 +1,14 @@
+[project]
+name = "curling-league"
+version = "0.1.0"
+description = "Curling League Manager - Module 6 (PyQt5 GUI)"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "PyQt5>=5.15.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+]
