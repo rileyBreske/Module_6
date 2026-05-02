@@ -94,14 +94,24 @@ class MainWindow(QMainWindow):
     def _refresh_list(self):
         self.list_widget.clear()
         db = LeagueDatabase.instance()
+        total_teams = 0
+        total_competitions = 0
         for league in db.leagues:
             item = QListWidgetItem(str(league))
             item.setData(256, league)
             self.list_widget.addItem(item)
+            total_teams += len(league.teams)
+            total_competitions += len(league.competitions)
         title = "Curling League Manager"
         if self._current_file:
             title += f" — {self._current_file}"
         self.setWindowTitle(title)
+        league_count = len(db.leagues)
+        self.statusBar().showMessage(
+            f"{league_count} league{'s' if league_count != 1 else ''}  ·  "
+            f"{total_teams} team{'s' if total_teams != 1 else ''}  ·  "
+            f"{total_competitions} competition{'s' if total_competitions != 1 else ''}"
+        )
 
     def _selected_league(self):
         item = self.list_widget.currentItem()
