@@ -55,6 +55,7 @@ class MainWindow(QMainWindow):
         layout.addWidget(QLabel("Leagues:"))
 
         self.list_widget = QListWidget()
+        self.list_widget.itemDoubleClicked.connect(self._edit_league)
         layout.addWidget(self.list_widget)
 
         # Inline add row

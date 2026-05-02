@@ -28,6 +28,7 @@ class LeagueEditorDialog(QDialog):
         layout.addWidget(QLabel("Teams:"))
 
         self.list_widget = QListWidget()
+        self.list_widget.itemDoubleClicked.connect(self._edit_team)
         layout.addWidget(self.list_widget)
 
         # Inline add row
