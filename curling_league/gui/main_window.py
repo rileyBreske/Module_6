@@ -54,6 +54,11 @@ class MainWindow(QMainWindow):
 
         layout.addWidget(QLabel("Leagues:"))
 
+        self.filter_edit = QLineEdit()
+        self.filter_edit.setPlaceholderText("Filter leagues...")
+        self.filter_edit.textChanged.connect(self._apply_filter)
+        layout.addWidget(self.filter_edit)
+
         self.list_widget = QListWidget()
         self.list_widget.itemDoubleClicked.connect(self._edit_league)
         layout.addWidget(self.list_widget)
@@ -113,6 +118,12 @@ class MainWindow(QMainWindow):
             f"{total_teams} team{'s' if total_teams != 1 else ''}  ·  "
             f"{total_competitions} competition{'s' if total_competitions != 1 else ''}"
         )
+
+    def _apply_filter(self, text):
+        text = text.strip().lower()
+        for i in range(self.list_widget.count()):
+            item = self.list_widget.item(i)
+            item.setHidden(text not in item.data(256).name.lower())
 
     def _selected_league(self):
         item = self.list_widget.currentItem()
